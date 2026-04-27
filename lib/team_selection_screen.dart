@@ -92,7 +92,7 @@ class _TeamSelectionScreenState extends State<TeamSelectionScreen> {
                   child: SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: equipoSeleccionado.length > 0
+                      onPressed: equipoSeleccionado.length == 3
                           ? () {
                               Navigator.pop(context, equipoSeleccionado);
                             }

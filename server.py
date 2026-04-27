@@ -48,13 +48,26 @@ def predict():
     tipos = obtener_tipos(nombre_limpio)
     rareza = obtener_rareza(nombre_limpio)
 
+    if rareza == "legendario":
+        vida_min, vida_max = 90, 120
+        ataque_min, ataque_max = 80, 115
+    elif rareza == "pseudo-legendario":
+        vida_min, vida_max = 80, 110
+        ataque_min, ataque_max = 70, 105
+    elif rareza == "singular":
+        vida_min, vida_max = 70, 100
+        ataque_min, ataque_max = 60, 95
+    else:
+        vida_min, vida_max = 60, 90
+        ataque_min, ataque_max = 50, 85
+
     pokemon = {
         "id": predicted_class_idx + 1,  # ✅ ID del 1 al 1025
         "pokemon": label,
         "numero": predicted_class_idx + 1,
         "tipos": tipos,
-        "vida": random.randint(60, 100),
-        "ataque": random.randint(50, 100),
+        "vida": random.randint(vida_min, vida_max),
+        "ataque": random.randint(ataque_min, ataque_max),
         "velocidad": random.randint(50, 100),
         "rareza": rareza
     }
@@ -98,11 +111,9 @@ def obtener_rareza(pokemon):
     if capture_rate <= 3:
         rareza = "legendario"
     elif capture_rate <= 45:
-        rareza = "muy raro"
-    elif capture_rate <= 90:
-        rareza = "raro"
+        rareza = "pseudo-legendario"
     elif capture_rate <= 150:
-        rareza = "poco común"
+        rareza = "singular"
     else:
         rareza = "común"
 
